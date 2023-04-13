@@ -1,5 +1,13 @@
 This tutorial will guide you through the process of adding Polyglot to an Xcode project. The completed project can be found in the `Examples/TutorialStoryboard` directory of the repository.
 
+## Contents
+
+- [Create Xcode project](#create-xcode-project)
+- [Create localizable file](#create-localizable-file)
+- [Add localization](#add-localization)
+- [Add Polyglot](#add-polyglot)
+- [Localize storyboards](#localize-storyboards)
+
 ## Create Xcode project
 
 To create a new Xcode project, follow these steps:
@@ -92,3 +100,20 @@ Launch the build, wait until it passes, and open the file with the French locali
 
 Congratulations, you have successfully added Polyglot to your Xcode project!
 
+## Localize storyboards
+
+Now, let's look at how to localize existing files, using the example of storyboard localization.
+
+To get started, open `Main.storyboard` and add a Label that we will translate. Then, you need to select the localizations that you want to add to the storyboard in the right attributes menu. In our case, we need to add both English and French localizations. English acts as the data source for Polyglot, while French is the language that we want to translate the text into:
+
+![Storyboard](https://user-images.githubusercontent.com/29783070/231695883-9af174c6-aae6-4ee2-8e93-5dad758b97b5.png)
+
+After adding the localizations to the storyboard, you should see `Main (English)` and `Main (French)` files in the Project Navigator under the Main storyboard group. If you open both files, you'll find the same localization string for our Label:
+
+![Localized Storyboard (English)](https://user-images.githubusercontent.com/29783070/231696342-805d83c6-39fd-45c5-9a1f-55a51f6b3af2.png)
+
+To demonstrate how Polyglot automatically translates the storyboard, you should **clear the contents of the French localization file** and run a build to call Polyglot. Once the build is complete, you should see that the localization string for the Label has been translated into French in the `Main (French)` file:
+
+![Localized Storyboard (French)](https://user-images.githubusercontent.com/29783070/231696446-450bed87-f873-4efd-96e5-e54845bdcb0b.png)
+
+Congratulations, you have successfully added localization for the storyboard!
